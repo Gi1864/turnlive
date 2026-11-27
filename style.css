@@ -1,0 +1,105 @@
+/* ==========================================================================
+   TurnLive — Custom Styles & Print Layout
+   ========================================================================== */
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --bg-page: #f8fafc;
+  --surface: #ffffff;
+  --border-subtle: #e2e8f0;
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --accent-amber: #d97706;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: #0f172a;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth transitions & tactile feedback */
+.btn-tactile {
+  transition: transform 0.12s cubic-bezier(0.2, 0, 0, 1), background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-tactile:active {
+  transform: scale(0.97);
+}
+
+/* Subtle pulse for live indicator */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.8;
+  }
+  70% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.live-dot-ring {
+  animation: pulse-ring 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+/* Number change pop animation */
+@keyframes token-pop {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.6;
+  }
+  60% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-token-pop {
+  animation: token-pop 0.3s ease-out forwards;
+}
+
+/* ==========================================================================
+   Print Stylesheet (Clean A4 QR Desk Poster)
+   ========================================================================== */
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  #print-poster-modal {
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  #poster-card {
+    box-shadow: none !important;
+    border: 2px solid #0f172a !important;
+    max-width: 100% !important;
+    width: 480px !important;
+    margin: 0 auto !important;
+  }
+}
